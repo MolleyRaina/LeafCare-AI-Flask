@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeafCare AI | Plant Disease Detection</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --forest: #123d2c;
+    --deep: #0b2c20;
+    --green: #287a4b;
+    --lime: #b8dc75;
+    --mint: #eaf4e9;
+    --cream: #f8faf4;
+    --ink: #183629;
+    --muted: #718276;
+    --line: #e2eadf;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 26px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Manrope, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--forest);
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    background: var(--forest);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 21px;
+}
+
+.navlinks {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.navlinks a {
+    font-size: 13px;
+    color: #52675a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navlinks a:hover {
+    color: var(--green);
+}
+
+.nav-cta {
+    background: var(--forest);
+    color: #fff !important;
+    padding: 12px 19px;
+    border-radius: 999px;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 15%, #356d4a 0, transparent 31%),
+        linear-gradient(115deg, #0d3022, #174a33 62%, #285d3b);
+    color: white;
+    overflow: hidden;
+}
+
+.hero-inner {
+    max-width: 1180px;
+    margin: auto;
+    padding: 76px 26px 82px;
+    display: grid;
+    grid-template-columns: 1.06fr .94fr;
+    gap: 45px;
+    align-items: center;
+    min-height: 510px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #ffffff38;
+    background: #ffffff12;
+    padding: 8px 13px;
+    border-radius: 999px;
+    color: #d5edc9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: Manrope, sans-serif;
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -2.8px;
+    margin: 23px 0 19px;
+    max-width: 620px;
+}
+
+h1 span {
+    color: var(--lime);
+}
+
+.hero-copy {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #d2e3d6;
+    max-width: 510px;
+    margin: 0 0 28px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 22px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-lime {
+    background: var(--lime);
+    color: #183b28;
+}
+
+.btn-glass {
+    border: 1px solid #ffffff50;
+    color: white;
+    background: #ffffff0c;
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 350px;
+    display: grid;
+    place-items: center;
+}
+
+.leaf-orbit {
+    width: min(390px, 90%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #b8d98b, #6eaa70);
+    box-shadow: 0 25px 90px #061b1266;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.leaf-orbit:before {
+    content: "";
+    position: absolute;
+    inset: 19px;
+    border: 1px solid #ffffff75;
+    border-radius: 50%;
+}
+
+.leaf-emoji {
+    font-size: 180px;
+    filter: drop-shadow(0 20px 15px #174a3355);
+    transform: rotate(-17deg);
+}
+
+.floating {
+    position: absolute;
+    background: #fff;
+    color: var(--forest);
+    padding: 13px 16px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px #061b1233;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.floating small {
+    display: block;
+    color: #789080;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.float-one {
+    top: 30px;
+    right: -4px;
+}
+
+.float-two {
+    bottom: 35px;
+    left: -5px;
+}
+
+.stats {
+    max-width: 1180px;
+    margin: -25px auto 0;
+    padding: 0 26px;
+    position: relative;
+}
+
+.stats-grid {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    box-shadow: 0 15px 40px #173d2910;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 22px 12px;
+}
+
+.stat {
+    text-align: center;
+    border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+    border: 0;
+}
+
+.stat strong {
+    display: block;
+    font: 800 24px Manrope;
+    color: var(--forest);
+}
+
+.stat span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+section {
+    max-width: 1180px;
+    margin: auto;
+    padding: 82px 26px;
+}
+
+.section-head {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 38px;
+}
+
+.kicker {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.section-head h2 {
+    font: 800 clamp(29px, 3.5vw, 40px) Manrope;
+    letter-spacing: -1.2px;
+    margin: 11px 0;
+    color: var(--forest);
+}
+
+.section-head p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.detect-card {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 20px 60px #193d2910;
+}
+
+.upload-zone {
+    border: 2px dashed #b9cfb9;
+    background: #f8fbf5;
+    border-radius: 18px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.upload-zone.drag,
+.upload-zone:hover {
+    border-color: var(--green);
+    background: #f0f7ed;
+}
+
+.upload-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 19px;
+    background: #e4f1df;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin-bottom: 13px;
+}
+
+.upload-zone h3 {
+    margin: 0 0 7px;
+    font: 800 18px Manrope;
+    color: var(--forest);
+}
+
+.upload-zone p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.upload-zone b {
+    color: var(--green);
+}
+
+#fileInput {
+    display: none;
+}
+
+.preview-wrap {
+    display: none;
+    margin-top: 18px;
+    align-items: center;
+    gap: 16px;
+    background: #f7faf5;
+    padding: 12px;
+    border-radius: 14px;
+}
+
+.preview-wrap img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 11px;
+}
+
+.preview-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.preview-meta strong {
+    display: block;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.preview-meta span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.remove {
+    border: 0;
+    background: #eaf2e7;
+    color: #45634e;
+    border-radius: 9px;
+    padding: 8px 11px;
+    cursor: pointer;
+}
+
+.detect-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.btn-main {
+    background: var(--forest);
+    color: white;
+    padding: 15px 25px;
+}
+
+.btn-main:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.result {
+    display: none;
+    margin-top: 24px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 22px;
+    background: #fbfdf9;
+}
+
+.result-top {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.result-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: #e4f2e2;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.result h3 {
+    margin: 0;
+    font: 800 19px Manrope;
+    color: var(--forest);
+}
+
+.result .sub {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.confidence {
+    margin-left: auto;
+    text-align: right;
+}
+
+.confidence strong {
+    font: 800 23px Manrope;
+    color: var(--green);
+    display: block;
+}
+
+.confidence span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.top-list {
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+}
+
+.top-list h4 {
+    font-size: 12px;
+    margin: 0 0 12px;
+    color: var(--forest);
+}
+
+.prediction-row {
+    display: grid;
+    grid-template-columns: 1fr 48px;
+    gap: 12px;
+    align-items: center;
+    margin: 10px 0;
+    font-size: 12px;
+}
+
+.bar {
+    height: 7px;
+    background: #e6eee3;
+    border-radius: 9px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.bar i {
+    height: 100%;
+    display: block;
+    background: linear-gradient(90deg, #4b9960, #b6d977);
+    border-radius: 9px;
+}
+
+.prediction-row b {
+    text-align: right;
+    color: var(--green);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.step-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--mint);
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    font-weight: 800;
+}
+
+.step h3 {
+    font: 800 17px Manrope;
+    color: var(--forest);
+    margin: 18px 0 8px;
+}
+
+.step p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0;
+}
+
+.tech {
+    background: #edf5e9;
+    border-radius: 24px;
+    padding: 34px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.tech h2 {
+    font: 800 30px Manrope;
+    color: var(--forest);
+    margin: 8px 0;
+}
+
+.tech p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64786a;
+}
+
+.tech-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: white;
+    border: 1px solid #dce9d8;
+    color: #315c3c;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+footer {
+    background: var(--deep);
+    color: #d8e8dc;
+    padding: 30px 26px;
+}
+
+.footer-inner {
+    max-width: 1180px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    font-size: 12px;
+}
+
+.footer-brand {
+    font: 800 17px Manrope;
+    color: white;
+}
+
+.footer-inner span {
+    color: #9bb5a2;
+}
+
+.toast {
+    display: none;
+    margin-top: 14px;
+    color: #a13d30;
+    background: #fff0ed;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 12px;
+}
+
+/* Camera feature styles */
+
+.camera-panel {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #f8fbf5;
+}
+
+.camera-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.camera-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 17px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    background: #e4f1df;
+    color: var(--forest);
+}
+
+.camera-btn.primary {
+    background: var(--forest);
+    color: #fff;
+}
+
+.camera-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#cameraVideo {
+    display: none;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #10251a;
+    margin-top: 12px;
+}
+
+.camera-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 8px 0 0;
+}
+
+.camera-actions .camera-btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+.camera-panel {
+    padding: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 760px) {
+    .navlinks a:not(.nav-cta) {
+        display: none;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+        gap: 10px;
+    }
+
+    .hero-visual {
+        min-height: 280px;
+    }
+
+    .leaf-orbit {
+        width: 270px;
+    }
+
+    .leaf-emoji {
+        font-size: 130px;
+    }
+
+    .float-one {
+        right: 0;
+    }
+
+    .float-two {
+        left: 0;
+    }
+
+    .stats-grid {
+        padding: 17px 5px;
+    }
+
+    .stat strong {
+        font-size: 20px;
+    }
+
+    .stat span {
+        font-size: 10px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .tech {
+        grid-template-columns: 1fr;
+    }
+
+    .detect-card {
+        padding: 17px;
+    }
+
+    .detect-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-main {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .confidence strong {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a class="brand" href="#">
+        <span class="brand-mark">✿</span> LeafCare AI
+    </a>
+    <div class="navlinks">
+        <a href="#how">How it works</a>
+        <a href="#technology">Technology</a>
+        <a class="nav-cta" href="#detect">Detect a disease ↗</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-inner">
+        <div>
+            <div class="eyebrow">✦ SMART PLANT HEALTH ASSISTANT</div>
+            <h1>Give your plants the <span>care</span> they deserve.</h1>
+            <p class="hero-copy">
+                A simple AI-powered way to check leaf health. Upload a plant leaf
+                image and let our deep-learning model analyse it for possible diseases.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-lime" href="#detect">Start detection <span>→</span></a>
+                <a class="btn btn-glass" href="#how">Explore how it works</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="leaf-orbit">
+                <div class="leaf-emoji">🌿</div>
+            </div>
+            <div class="floating float-one">
+                ✧ AI leaf analysis
+                <small>Image-based detection</small>
+            </div>
+            <div class="floating float-two">
+                ● Plant health check
+                <small>Fast model prediction</small>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stats-grid">
+        <div class="stat">
+            <strong>38</strong>
+            <span>Classification classes</span>
+        </div>
+        <div class="stat">
+            <strong>160 × 160</strong>
+            <span>Model input image size</span>
+        </div>
+        <div class="stat">
+            <strong>AI</strong>
+            <span>MobileNetV2 architecture</span>
+        </div>
+    </div>
+</div>
+
+<section id="detect">
+    <div class="section-head">
+        <div class="kicker">TRY THE MODEL</div>
+        <h2>Let's check your leaf</h2>
+        <p>
+            Upload a clear image of a single plant leaf. The model will return
+            its top predictions and confidence scores.
+        </p>
+    </div>
+
+    <div class="detect-card">
+
+        <!-- Existing upload section -->
+        <label class="upload-zone" id="dropZone" for="fileInput">
+            <div class="upload-icon">☁</div>
+            <h3>Drop your leaf image here</h3>
+            <p>or <b>browse files</b> from your device</p>
+            <p style="margin-top:12px;font-size:11px">
+                JPG, JPEG, PNG or WEBP · Maximum 10 MB
+            </p>
+        </label>
+
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+
+        <!-- Mobile camera feature -->
+        <div class="camera-panel">
+            <strong style="color:var(--forest)">Or use your phone camera</strong>
+
+            <p class="camera-note">
+                Start the camera, point it at one clear leaf,
+                then capture a photo for AI analysis.
+            </p>
+
+            <div class="camera-actions">
+                <button class="camera-btn primary" id="startCameraBtn" type="button">
+                    Open camera
+                </button>
+
+                <button class="camera-btn" id="captureBtn" type="button" disabled>
+                    Capture leaf
+                </button>
+
+                <button class="camera-btn" id="switchCameraBtn" type="button" disabled>
+                    Switch camera
+                </button>
+
+                <button class="camera-btn" id="stopCameraBtn" type="button" disabled>
+                    Close camera
+                </button>
+            </div>
+
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <canvas id="cameraCanvas" style="display:none"></canvas>
+
+            <p class="camera-note" id="cameraMessage" role="status">
+                Camera is off.
+            </p>
+        </div>
+
+        <!-- Image preview -->
+        <div class="preview-wrap" id="previewWrap">
+            <img id="preview" alt="Selected leaf preview">
+
+            <div class="preview-meta">
+                <strong id="fileName">leaf-image.jpg</strong>
+                <span id="fileSize"></span>
+            </div>
+
+            <button class="remove" id="removeBtn" type="button">Remove</button>
+        </div>
+
+        <div class="detect-actions">
+            <span class="hint">Tip: Use a well-lit photo with the leaf clearly visible.</span>
+            <button class="btn btn-main" id="analyzeBtn" disabled>
+                Analyse leaf <span>→</span>
+            </button>
+        </div>
+
+        <div class="toast" id="errorBox"></div>
+
+        <!-- Prediction results -->
+        <div class="result" id="result">
+            <div class="result-top">
+                <div class="result-icon" id="resultIcon">🌱</div>
+
+                <div>
+                    <h3 id="resultStatus">Analysis complete</h3>
+                    <div class="sub" id="resultName"></div>
+                </div>
+
+                <div class="confidence">
+                    <strong id="confidence">—</strong>
+                    <span>model confidence</span>
+                </div>
+            </div>
+
+            <div class="top-list">
+                <h4>TOP 3 PREDICTIONS</h4>
+                <div id="topPredictions"></div>
+            </div>
+
+            <p style="font-size:11px;line-height:1.6;color:#819084;margin:17px 0 0">
+                This is an AI model prediction, not a confirmed agricultural diagnosis.
+                For important crop decisions, consult an agricultural expert.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="how" style="padding-top:20px">
+    <div class="section-head">
+        <div class="kicker">SIMPLE PROCESS</div>
+        <h2>How LeafCare AI works</h2>
+        <p>Three simple steps take your leaf image from upload to an AI-generated prediction.</p>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">01</div>
+            <h3>Upload a leaf image</h3>
+            <p>Select a clear image of the plant leaf you want to examine. The website accepts common image formats.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-num">02</div>
+            <h3>AI analyses the image</h3>
+            <p>The image is resized to 160 × 160 pixels and passed to the trained MobileNetV2 classification model.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-num">03</div>
+            <h3>View the prediction</h3>
+            <p>See the predicted class, confidence score, and the three most likely model classifications.</p>
+        </div>
+    </div>
+</section>
+
+<section id="technology" style="padding-top:5px">
+    <div class="tech">
+        <div>
+            <div class="kicker">UNDER THE HOOD</div>
+            <h2>Built with deep learning.</h2>
+            <p>
+                LeafCare AI uses a convolutional neural network workflow based on
+                MobileNetV2 to classify plant leaf images into the classes
+                included in the trained dataset.
+            </p>
+        </div>
+
+        <div class="tech-pills">
+            <span class="pill">TensorFlow</span>
+            <span class="pill">Keras</span>
+            <span class="pill">MobileNetV2</span>
+            <span class="pill">Python</span>
+            <span class="pill">Flask</span>
+            <span class="pill">Image Classification</span>
+            <span class="pill">38 classes</span>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">✿ LeafCare AI</div>
+            <span>Growing a healthier tomorrow, one leaf at a time.</span>
+        </div>
+        <span>Plant Disease Detection System · Academic Project</span>
+    </div>
+</footer>
+
+<script>
+const input = document.getElementById('fileInput');
+const zone = document.getElementById('dropZone');
+const previewWrap = document.getElementById('previewWrap');
+const preview = document.getElementById('preview');
+const analyze = document.getElementById('analyzeBtn');
+const errorBox = document.getElementById('errorBox');
+const result = document.getElementById('result');
+
+let selectedFile = null;
+
+// Camera elements
+const video = document.getElementById('cameraVideo');
+const canvas = document.getElementById('cameraCanvas');
+
+const startCameraBtn = document.getElementById('startCameraBtn');
+const captureBtn = document.getElementById('captureBtn');
+const switchCameraBtn = document.getElementById('switchCameraBtn');
+const stopCameraBtn = document.getElementById('stopCameraBtn');
+const cameraMessage = document.getElementById('cameraMessage');
+
+let cameraStream = null;
+let cameraFacing = 'environment';
+
+// Stop the camera
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    video.srcObject = null;
+    video.style.display = 'none';
+
+    captureBtn.disabled = true;
+    switchCameraBtn.disabled = true;
+    stopCameraBtn.disabled = true;
+    startCameraBtn.disabled = false;
+
+    cameraMessage.textContent = 'Camera is off.';
+}
+
+// Start the camera
+async function startCamera() {
+    clearError();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showError('This browser cannot access the camera. Open the website using HTTPS (or localhost) in an updated browser.');
+        cameraMessage.textContent = 'Camera access is unavailable in this browser or page context.';
+        return;
+    }
+
+    try {
+        if (cameraStream) {
+            stopCamera();
+        }
+
+        cameraMessage.textContent = 'Requesting camera permission…';
+
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+                facingMode: { ideal: cameraFacing },
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+            }
+        });
+
+        video.srcObject = cameraStream;
+        video.style.display = 'block';
+
+        await video.play();
+
+        captureBtn.disabled = false;
+        switchCameraBtn.disabled = false;
+        stopCameraBtn.disabled = false;
+        startCameraBtn.disabled = true;
+
+        cameraMessage.textContent = 'Camera is on. Place one leaf clearly inside the frame.';
+
+    } catch (err) {
+        stopCamera();
+
+        let message = 'Could not open the camera.';
+
+        if (err.name === 'NotAllowedError') {
+            message = 'Camera permission was denied. Allow camera access in your browser settings and try again.';
+        }
+        else if (err.name === 'NotFoundError') {
+            message = 'No camera was found on this device.';
+        }
+        else if (err.name === 'NotReadableError') {
+            message = 'The camera may already be in use by another app. Close that app and try again.';
+        }
+        else if (!window.isSecureContext) {
+            message = 'Phone camera access requires HTTPS. We will set up a secure link next.';
+        }
+
+        showError(message);
+        cameraMessage.textContent = message;
+    }
+}
+
+// Open camera button
+startCameraBtn.addEventListener('click', startCamera);
+
+// Close camera button
+stopCameraBtn.addEventListener('click', stopCamera);
+
+// Switch between rear and front camera
+switchCameraBtn.addEventListener('click', async () => {
+    cameraFacing = cameraFacing === 'environment' ? 'user' : 'environment';
+    await startCamera();
+});
+
+// Capture leaf photo
+captureBtn.addEventListener('click', () => {
+    if (!cameraStream || !video.videoWidth) {
+        return;
+    }
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext('2d');
+
+    context.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    canvas.toBlob(blob => {
+        if (!blob) {
+            showError('Could not capture the image. Please try again.');
+            return;
+        }
+
+        const photo = new File(
+            [blob],
+            'leaf-camera-capture.jpg',
+            { type: 'image/jpeg' }
+        );
+
+        // Use the existing upload-preview logic
+        chooseFile(photo);
+
+        cameraMessage.textContent = 'Photo captured. Press “Analyse leaf” to detect the disease.';
+
+        stopCamera();
+
+    }, 'image/jpeg', 0.92);
+});
+
+// Stop camera if the page is closed or navigated away
+window.addEventListener('pagehide', stopCamera);
+
+// Existing error functions
+function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+}
+
+function clearError() {
+    errorBox.textContent = '';
+    errorBox.style.display = 'none';
+}
+
+// Existing image selection function
+function chooseFile(file) {
+    clearError();
+    result.style.display = 'none';
+
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        showError('Please choose a JPG, PNG or WEBP image.');
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        showError('Image is larger than 10 MB. Please choose a smaller file.');
+        return;
+    }
+
+    selectedFile = file;
+    preview.src = URL.createObjectURL(file);
+
+    document.getElementById('fileName').textContent = file.name;
+    document.getElementById('fileSize').textContent =
+        (file.size / 1024 / 1024).toFixed(2) + ' MB';
+
+    previewWrap.style.display = 'flex';
+    analyze.disabled = false;
+}
+
+// Upload input event
+input.addEventListener('change', e => {
+    stopCamera();
+    chooseFile(e.target.files[0]);
+});
+
+// Drag-and-drop events
+['dragenter', 'dragover'].forEach(ev =>
+    zone.addEventListener(ev, e => {
+        e.preventDefault();
+        zone.classList.add('drag');
+    })
+);
+
+['dragleave', 'drop'].forEach(ev =>
+    zone.addEventListener(ev, e => {
+        e.preventDefault();
+        zone.classList.remove('drag');
+    })
+);
+
+zone.addEventListener('drop', e => {
+    chooseFile(e.dataTransfer.files[0]);
+});
+
+// Remove selected image
+document.getElementById('removeBtn').addEventListener('click', () => {
+    selectedFile = null;
+    input.value = '';
+    previewWrap.style.display = 'none';
+    analyze.disabled = true;
+    result.style.display = 'none';
+    clearError();
+});
+
+// Existing AI prediction function
+analyze.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    clearError();
+    analyze.disabled = true;
+    analyze.innerHTML = 'Analysing… <span>◌</span>';
+
+    const data = new FormData();
+    data.append('leaf_image', selectedFile);
+
+    try {
+        const response = await fetch('/predict', {
+            method: 'POST',
+            body: data
+        });
+
+        const payload = await response.json();
+
+        if (!response.ok) {
+            throw new Error(payload.error || 'Prediction failed.');
+        }
+
+        document.getElementById('resultStatus').textContent = payload.status;
+        document.getElementById('resultName').textContent = payload.prediction;
+
+        document.getElementById('confidence').textContent =
+            payload.confidence.toFixed(2) + '%';
+
+        document.getElementById('resultIcon').textContent =
+            payload.healthy ? '🌿' : '🔎';
+
+        document.getElementById('topPredictions').innerHTML =
+            payload.top3.map(p => `
+                <div class="prediction-row">
+                    <div>
+                        <div>${p.name}</div>
+                        <div class="bar">
+                            <i style="width:${Math.min(100, p.confidence)}%"></i>
+                        </div>
+                    </div>
+                    <b>${p.confidence.toFixed(2)}%</b>
+                </div>
+            `).join('');
+
+        result.style.display = 'block';
+        result.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest'
+        });
+
+    } catch (err) {
+        showError(err.message);
+
+    } finally {
+        analyze.disabled = !selectedFile;
+        analyze.innerHTML = 'Analyse leaf <span>→</span>';
+    }
+});
+</script>
+
+</body>
+</html>
